@@ -2,7 +2,7 @@
 set -e
 
 # -----
-# Name: nac_bypass_setup.sh
+# Name: nac_audit_setup.sh
 # scip AG - Michael Schneider
 # -----
 # Original Script:
@@ -200,7 +200,7 @@ InitialSetup() {
 
     if [ "$OPTION_AUTONOMOUS" -eq 0 ]; then
         echo
-        echo -e "$INFO [ * ] Starting NAC bypass! Stay tuned...$TXTRST"
+        echo -e "$INFO [ * ] Starting NAC audit! Stay tuned...$TXTRST"
         echo
     fi
 

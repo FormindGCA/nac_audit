@@ -71,7 +71,7 @@ CheckParams() {
 CheckParams $@
 
 ## Run Initial Configuration
-bash "${SCRIPT_DIR}/nac_bypass_setup.sh" -a -i "${passthrough_args[@]}"
+bash "${SCRIPT_DIR}/nac_audit_setup.sh" -a -i "${passthrough_args[@]}"
 
 ## Loop
 while true
@@ -91,12 +91,12 @@ do
 
         if [ "$STATE_COUNTER" -eq "$THRESHOLD_UP" ] && [ "$NETWORK_STATE_INTERFACE" -eq 1 ]; then
             echo "[!!] Set new config"
-            bash "${SCRIPT_DIR}/nac_bypass_setup.sh" -a -c "${passthrough_args[@]}"
+            bash "${SCRIPT_DIR}/nac_audit_setup.sh" -a -c "${passthrough_args[@]}"
  
         elif [ "$STATE_COUNTER" -eq "$THRESHOLD_DOWN" ] && [ "$NETWORK_STATE_INTERFACE" -eq 0 ]; then
             echo "[!!] Reset config"
-            bash "${SCRIPT_DIR}/nac_bypass_setup.sh" -a -r
-            bash "${SCRIPT_DIR}/nac_bypass_setup.sh" -a -i "${passthrough_args[@]}"
+            bash "${SCRIPT_DIR}/nac_audit_setup.sh" -a -r
+            bash "${SCRIPT_DIR}/nac_audit_setup.sh" -a -i "${passthrough_args[@]}"
         fi
 
         echo "[*] Waiting"
