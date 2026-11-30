@@ -1,5 +1,9 @@
 # audit/nac_audit
 
+## Static checks with Nix
+
+Run `nix flake check path:.` from the repository root to check Bash syntax. The flake does not execute the scripts, change network settings, or install services.
+
 ## Requirements
 The basic requirement for an NAC audit is access to a device that has already been authenticated. This device is used to log into the network and then smuggle in network packages from a different device. This involves placing the attacker’s system between the network switch and the authenticated device. One way to do this is with a Raspberry Pi and two network adapters.
 
