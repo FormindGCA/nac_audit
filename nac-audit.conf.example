@@ -1,0 +1,61 @@
+# nac_audit configuration file
+# ----------------------------
+# Copy to /etc/nac-audit/nac-audit.conf (or pass -C <file> to the scripts).
+# Shell-sourceable: VARIABLE assignments only, no commands. The file is read
+# as root before the options are parsed, so options on the command line
+# always win over values set here.
+#
+# On NixOS with services.nac-audit, this file is generated from
+# services.nac-audit.settings (plus the sshCallback options) -- edit your
+# NixOS configuration instead of this file.
+
+## Interfaces
+#BRINT=br0    # bridge interface
+#SWINT=eth0   # network interface plugged into switch (-1)
+#COMPINT=eth1 # network interface plugged into victim machine (-2)
+
+## Bridge addressing
+#RANDOMIZE=0        # 1: randomize bridge IP/gateway and the bridge MAC
+#BRIP=169.254.66.66 # IP address for the bridge
+#BRGW=169.254.66.1  # gateway IP address for the bridge
+#SWMAC=00:11:22:33:44:55 # switch-side MAC used during initialisation
+
+## Connection setup
+#CAPTURE_COUNT=32         # packets to capture for the configuration vote
+#MAX_AUTONOMOUS_RETRIES=5 # capture retries in autonomous mode (-a)
+#TEMP_FILE=/tmp/tcpdump.pcap
+
+## NAT
+#RANGE=61000-62000 # source port range used for SNAT
+
+## SSH callback (-S): reach the audit device's sshd via the client's IP
+#DPORT_SSH=50222 # port on the client's IP that is redirected (network-facing)
+#PORT_SSH=50022  # port sshd listens on, on the bridge
+#SSH_SERVICE=ssh # systemd unit providing sshd (Debian: ssh, NixOS: sshd)
+
+## Responder port redirection (-R): ports on the client's IP redirected to
+## the bridge IP, on the same port number
+#RESPONDER_TCP_PORTS="21 25 80 110 143 443 445 587 139 389 1433 3128"
+#RESPONDER_UDP_PORTS="53 137 138 389 1434 5553"
+
+## Custom service callbacks: ports on the client's IP redirected to your
+## own services on the bridge (rogue HTTP/DNS, relay tooling, C2, ...).
+## Space separated <tcp|udp>:<port on client>:<port on bridge> specs;
+## the same thing can be given per-invocation with -X <SPEC> (repeatable).
+#CALLBACKS="tcp:5080:80 udp:5353:53"
+## systemd units started (best-effort) once the redirection is in place
+#CALLBACK_SERVICES="rogue-http.service rogue-dns.service"
+
+## awareness.sh loop
+#THRESHOLD_UP=3   # stable carrier-on cycles (TIMER apart) before (re)configuring
+#THRESHOLD_DOWN=5 # stable carrier-off cycles before resetting
+#TIMER=5s         # polling interval
+
+## Learned state, written after a successful connection setup
+#STATE_FILE=/run/nac-audit/state
+
+## Feature toggles (command line flags are the usual interface; these allow
+## enabling them from the config file, e.g. for unattended devices)
+#OPTION_AUTONOMOUS=1
+#OPTION_RESPONDER=1
+#OPTION_SSH=1

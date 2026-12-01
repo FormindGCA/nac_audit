@@ -1,8 +1,10 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
   makeWrapper,
+  # The source of the scripts: this repository (see flake.nix, which passes a
+  # filtered local source) or a path to a checkout.
+  src,
   # nft-backed arptables replacement, defined in arptables.nix; supplied by the
   # flake/module because it is local to this repository.
   arptables-compat,
@@ -24,14 +26,9 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nac-audit";
-  version = "0.6.5";
+  version = "0.6.6";
 
-  src = fetchFromGitHub {
-    owner = "FormindGCA";
-    repo = "nac_audit";
-    rev = "fec201e88e971031442238fdabb66d76fcde328e";
-    hash = "sha256-+kG+P6Hj7l6tiMPfHq60mEHHOy3f6WomiFeX/R8tT7w=";
-  };
+  inherit src;
 
   nativeBuildInputs = [ makeWrapper ];
 
@@ -44,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     install -m755 nac_audit_setup.sh $out/libexec/nac-audit/nac_audit_setup.sh
     install -m755 awareness.sh $out/libexec/nac-audit/awareness.sh
-    install -m644 nac_audit.service README.md LICENSE $out/share/nac-audit/
+    install -m644 nac_audit.service nac-audit.conf.example README.md LICENSE $out/share/nac-audit/
 
     patchShebangs $out/libexec/nac-audit/
 
@@ -164,6 +161,10 @@ stdenv.mkDerivation (finalAttrs: {
       packaged scripts only function when run as root on the target device
       (or in the provided NixOS module). The package ships legacy xtables
       binaries and an nft-based replacement for the removed arptables tool.
+      Both scripts source /etc/nac-audit/nac-audit.conf (override with -C),
+      see $out/share/nac-audit/nac-audit.conf.example for all supported
+      variables; a successful setup writes the learned network
+      configuration to /run/nac-audit/state.
     '';
   };
 })
